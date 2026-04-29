@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#76777d",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-container": "#008ebf",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed": "#c4e7ff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#001e2c",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "secondary-container": "#8a4cfc",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#7c839b",
+                        "outline-variant": "#c6c6cd",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "on-error-container": "#93000a",
+                        "on-background": "#0b1c30",
+                        "secondary": "#712ae2",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#45464d",
+                        "tertiary": "#000000",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-xl": ["60px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #712ae2 0%, #2563eb 100%);
+        }
+        .brand-gradient-text {
+            background: linear-gradient(135deg, #712ae2 0%, #2563eb 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-on-hover:hover {
+            animation: pulse 1s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-secondary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-slate-200/50 bg-white/70 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-blue-600 text-3xl" data-icon="bubble_chart">bubble_chart</span>
+<span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent font-headline-md">FlowTask</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-blue-600 border-b-2 border-blue-600 font-inter text-sm font-semibold tracking-tight" href="index.html">Home</a>
+<a class="text-slate-600 hover:text-blue-500 transition-colors font-inter text-sm font-semibold tracking-tight" href="product.html">Product</a>
+<a class="text-slate-600 hover:text-blue-500 transition-colors font-inter text-sm font-semibold tracking-tight" href="pricing.html">Pricing</a>
+</nav>
+<button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-label-md hover:bg-blue-700 active:scale-95 duration-200 transition-all shadow-md">
+                Get Started
+            </button>
+</div>
+</header>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative px-6 py-xl max-w-7xl mx-auto flex flex-col items-center text-center fade-in">
+<div class="absolute top-0 -z-10 w-full h-full opacity-20 pointer-events-none">
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-secondary-container blur-[120px] rounded-full"></div>
+<div class="absolute bottom-0 right-1/4 w-96 h-96 bg-tertiary-fixed-dim blur-[120px] rounded-full"></div>
+</div>
+<div class="mb-base inline-flex items-center gap-xs px-xs py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm uppercase tracking-widest border border-secondary-container">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span>Nueva Versión 2.0</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface max-w-4xl mb-md">
+                Organiza tu negocio en <span class="brand-gradient-text">un solo lugar</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg">
+                Gestiona tareas, clientes y procesos sin complicaciones. La herramienta definitiva para equipos que buscan el estado de flujo.
+            </p>
+<div class="flex flex-col sm:flex-row gap-md">
+<button class="brand-gradient text-white px-8 py-4 rounded-xl font-title-lg shadow-lg hover:shadow-secondary/30 transition-all active:scale-95">
+                    Empieza Gratis
+                </button>
+<button class="bg-white border border-outline-variant text-on-surface px-8 py-4 rounded-xl font-title-lg hover:bg-surface-container transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                    Ver Demo
+                </button>
+</div>
+<div class="mt-xl w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/30">
+<img alt="Dashboard Preview" class="w-full object-cover aspect-video" data-alt="A high-fidelity software dashboard interface showing complex project management tools with task cards, Gantt charts, and user avatars. The interface has a clean white background with subtle purple and blue accents, evoking a modern light-mode aesthetic for a professional enterprise tool. The lighting is bright and even, highlighting the sleek data visualization components and the mathematical precision of the layout." src="flowtask.png"/>
+</div>
+</section>
+<!-- Trust Logos -->
+<section class="py-lg bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<p class="text-center font-label-md text-on-surface-variant mb-lg uppercase tracking-widest">Confían en nosotros</p>
+<div class="flex flex-wrap justify-center items-center gap-xl">
+<img alt="Microsoft" class="h-16 object-contain" src="https://static.vecteezy.com/system/resources/thumbnails/022/100/816/small_2x/microsoft-logo-transparent-free-png.png"/>
+<img alt="AWS" class="h-16 object-contain" src="https://logos-world.net/wp-content/uploads/2021/08/Amazon-Web-Services-AWS-Logo.png"/>
+<img alt="Google Calendar" class="h-16 object-contain" src="https://static.vecteezy.com/system/resources/previews/022/613/030/original/google-calendar-icon-logo-symbol-free-png.png"/>
+<img alt="Slack" class="h-16 object-contain" src="https://toppng.com/uploads/preview/slack-logo-116093768243kr4u1sbkc.png"/>
+</div>
+</div>
+</section>
+<!-- Features (Bento Grid) -->
+<section class="py-xl max-w-7xl mx-auto px-6">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg mb-base">Potencia tu flujo de trabajo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Todo lo que necesitas para escalar tu operación sin estrés.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<div class="md:col-span-8 glass-card p-lg rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between hover-lift">
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-base" data-icon="task_alt">task_alt</span>
+<h3 class="font-title-lg text-title-lg mb-sm">Gestión de Tareas Inteligente</h3>
+<p class="font-body-md text-on-surface-variant">Organiza prioridades con tableros Kanban, listas y calendarios integrados que se adaptan a tu forma de trabajar.</p>
+</div>
+<div class="mt-lg rounded-xl overflow-hidden border border-outline-variant/20">
+<img alt="Task Management" class="w-full h-48 object-cover" data-alt="A close-up shot of a sophisticated kanban board on a digital screen. Tasks are represented by clean white cards with colored tags like Priority, Marketing, and Development. The overall aesthetic is bright, professional, and highly organized with a focus on productivity and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUY4twi3MIQTBfs3mr42VZ7uEy7VSAramhvGke1F79uQQJtJLxVOgw9Kk9Ba5wfJkSi1JuWfgHFR1DKNQI7CRYXE0MRntTcX0sQrj7N06E9vmBXGiR8IZ0EhpuiM-zwUR5_ZbXHAfy0OeQuGZH_PQpSgo8NyDmM9KfPx2Txa10vZ8b1GtG_y0CtUolKWkpHyhSK4gkx3urmkIfJdwf9GhZiVe0Cl0g46QlwiK7VbHDz6HXm844DRbasoDw7padMTpPtj8MyD0rkvg"/>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container text-white p-lg rounded-2xl shadow-xl flex flex-col justify-center text-center hover-lift pulse-on-hover">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-6xl mb-md" data-icon="groups">groups</span>
+<h3 class="font-title-lg text-title-lg mb-sm text-white">CRM Integrado</h3>
+<p class="text-on-primary-container font-body-md">Mantén el historial de tus clientes y procesos de venta en el mismo lugar donde gestionas tus tareas.</p>
+</div>
+<div class="md:col-span-4 glass-card p-lg rounded-2xl shadow-sm flex flex-col items-center text-center border-l-4 border-secondary hover-lift">
+<span class="material-symbols-outlined text-secondary text-4xl mb-base" data-icon="bolt">bolt</span>
+<h3 class="font-title-lg text-title-lg mb-sm">Automatización</h3>
+<p class="font-body-md text-on-surface-variant">Elimina tareas repetitivas con flujos lógicos automáticos que trabajan por ti las 24 horas.</p>
+</div>
+<div class="md:col-span-8 glass-card p-lg rounded-2xl shadow-sm flex flex-col md:flex-row items-center gap-md hover-lift">
+<div class="flex-1">
+<h3 class="font-title-lg text-title-lg mb-sm">Analítica en tiempo real</h3>
+<p class="font-body-md text-on-surface-variant">Visualiza el rendimiento de tu equipo con reportes generados automáticamente y KPIs claros.</p>
+</div>
+<div class="w-full md:w-1/3 h-32 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-5xl" data-icon="query_stats">query_stats</span>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-xl bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="font-headline-lg text-headline-lg text-center mb-xl">Cómo funciona FlowTask</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
+<!-- Connector line for desktop -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-outline-variant to-transparent -translate-y-12"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xl mb-md shadow-lg shadow-secondary/20">1</div>
+<h3 class="font-title-lg mb-sm">Crea tu cuenta</h3>
+<p class="text-on-surface-variant font-body-md">Regístrate en segundos y configura tu espacio de trabajo personalizado.</p>
+</div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xl mb-md shadow-lg shadow-secondary/20">2</div>
+<h3 class="font-title-lg mb-sm">Organiza tus tareas</h3>
+<p class="text-on-surface-variant font-body-md">Importa tus procesos actuales o crea nuevos desde plantillas profesionales.</p>
+</div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xl mb-md shadow-lg shadow-secondary/20">3</div>
+<h3 class="font-title-lg mb-sm">Automatiza procesos</h3>
+<p class="text-on-surface-variant font-body-md">Deja que FlowTask maneje el seguimiento y las notificaciones por ti.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits -->
+<section class="py-xl max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-lg">Diseñado para la velocidad de ejecución</h2>
+<div class="space-y-md">
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</div>
+<div>
+<h4 class="font-title-lg mb-xs">Ahorra tiempo</h4>
+<p class="text-on-surface-variant font-body-md">Reduce las reuniones de estatus en un 40% centralizando la información.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="auto_mode">auto_mode</span>
+</div>
+<div>
+<h4 class="font-title-lg mb-xs">Automatiza tu trabajo</h4>
+<p class="text-on-surface-variant font-body-md">Crea disparadores lógicos: si pasa X, entonces FlowTask hace Y.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<h4 class="font-title-lg mb-xs">Mejora tu productividad</h4>
+<p class="text-on-surface-variant font-body-md">Enfócate en lo que realmente importa mientras nosotros manejamos el orden.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-4 bg-gradient-to-tr from-blue-100 to-purple-100 rounded-3xl -z-10 blur-xl"></div>
+<img alt="Collaborative workspace" class="rounded-2xl shadow-lg w-full object-cover aspect-square" data-alt="A modern office collaborative scene where diverse professionals are looking at a sleek, bright interface on a large wall-mounted monitor. The room is filled with soft natural light, and the atmosphere is one of calm, focused productivity. The color palette emphasizes soft blues, purples, and clean whites, aligning with the brand identity of FlowTask." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB-08cYpyVrrV_hPeyktqqc-X-vKNO46LsRfjBWFcFPdMNFukYTqpVq4vCXLp8t0lqaJIliwB6JP8DgXTWSOyMHyAbNL56V3naxdal51fCgfKhZt-ALrt1Jo0lU_jZUYsT2s8aK5oT8HMJ9L4Xu72gGSCIDxZ5gm5ppEgcqeLv2FAazAKeP8XpFw3lAi3_uPmjyC-QBuQEKcbXvCFw39uNuw90I3o0iVNifnaGLU7j9DKhWCpcZREHh9wj-4Hove3kQvgpYiSQGA"/>
+</div>
+</section>
+<!-- Team -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<h2 class="font-headline-lg text-headline-lg mb-xl">El equipo detrás del flujo</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-base border-4 border-white shadow-md">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="A professional portrait of a male executive in a bright, modern office setting. He is smiling warmly, dressed in a smart-casual blazer. The lighting is high-key and professional, with a shallow depth of field that blurs the clean architectural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaQtzPZm88J475N61pM996MsVdyfAIEntT48itV8uU0cTLXz0YNnwACPtik3R9DsBRO3PB6MMQtj_FT4RrApYkptrSMpIjfNe9Ol8GDLAzp3dyeTCewuiMXE7eT7zvm4TzPaL9ONs0lgYyPesFBbMx1nSHVgnk0dPj8KUwN3XlSt5lZ7qhm05YeS9wchdiXABVlrt_KxCTorUw2laF3EaBwzbpjb4je5gZ_Afq8dmINLgnaeTI0nMO6Fp2gMKpiZKLAo0P_Os40Tw"/>
+</div>
+<h4 class="font-title-lg">Alex Rivera</h4>
+<p class="text-label-md text-on-surface-variant uppercase">CEO &amp; Founder</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-base border-4 border-white shadow-md">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="A professional portrait of a female software engineer with a friendly expression. She is in a high-tech studio environment with soft blue lighting accents. The style is modern, clean, and corporate-startup oriented." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6mCZKCFG9CJ0jiHeWjuV8YX4WGa1Cr7rcm4SJuZqU2Ao7BN2JxbGnK2LsJE3yhew_iHyelrKimIlmaLrXaDVjFqapPyYaehdOHp2npwjiQhQEt2XdmKahTagFU-LvY1vbsCp9qCdc1ATc8ystUqZm5ssgAykZCwAhRXbEeEBZKPv-x_IXlQ1NAAkNpBd8ntC7EoBIuQDzP6choNDCawPJbNGfqMZqEYFdYMbwXIvs3UpJ_0YDPz4Txqql7SCxqKLI3364Tx7T-wM"/>
+</div>
+<h4 class="font-title-lg">Elena Smith</h4>
+<p class="text-label-md text-on-surface-variant uppercase">CTO</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-base border-4 border-white shadow-md">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="A professional headshot of a male product designer in a bright studio. He has a minimalist and modern aesthetic, wearing a clean white t-shirt. The background is a soft neutral gray with professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyficVBtGEvVwdrORXC8Bc0bvDmMQM6PckflLiQWKfkpXIRuN5pOTZSMR_HERmqwZQW10gAXbiDwmmZNkoK_DhIYzaC1KBiQkxRQhQEJULMIbCewI0jFQCC-UK2axnhzil6NRXO3PA2njkZv89XIwVAZ2eravmFcMx8ojHw94T2YNwOmqbMOc8onIG3LunVeIBMshsyN3RluL5KlOpwKZqnJRswBpxjrAx3AM5kV1bMIYl3eKiJNboIwruiKVa4y7l1yE8g_MZGPk"/>
+</div>
+<h4 class="font-title-lg">Marc Jacobs</h4>
+<p class="text-label-md text-on-surface-variant uppercase">Design Lead</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-base border-4 border-white shadow-md">
+<img alt="Team member" class="w-full h-full object-cover" data-alt="A professional portrait of a woman in business attire, looking confident and smiling. The background is a bright, airy modern lobby with glass elements and plants, maintaining a light-mode corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg8lNPWZ1smx31VPyqFqW8Y5yNFGrmOY_yt50_9CQqpaqBxYfUP8qRYDB87gcfo4j-ybBKoOIHbtVQgJYSHioWGi8kqMB7mYEINsiiVP_Z_aDpF3En_NwCqklECjEk0pV7UsLeO4MrgzrybE0r7SICM-7MeTHzRutjLXFyDdabOJVCHePn2m_OADTgXh6tmj6j8YEq5XbteEVSNsqO7T9k51ktbi0VESp4cVGxZee_Rm6Ez6cwyYz8FkZb-TRjkQHU6hYg108ybzo"/>
+</div>
+<h4 class="font-title-lg">Sofia Ruiz</h4>
+<p class="text-label-md text-on-surface-variant uppercase">Head of Ops</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="py-xl max-w-7xl mx-auto px-6">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg mb-base">Planes que crecen contigo</h2>
+</div>
+<div class="max-w-md mx-auto glass-card p-lg rounded-3xl border-2 border-secondary shadow-2xl relative">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white px-4 py-1 rounded-full text-label-sm font-bold uppercase tracking-widest">Más Popular</div>
+<div class="text-center mb-lg">
+<h3 class="font-headline-md text-headline-md">Plan Pro</h3>
+<div class="flex items-baseline justify-center gap-xs mt-sm">
+<span class="text-display-xl font-display-xl">$29</span>
+<span class="text-on-surface-variant font-body-md">/mes</span>
+</div>
+</div>
+<ul class="space-y-md mb-xl">
+<li class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Usuarios ilimitados</span>
+</li>
+<li class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Automatizaciones avanzadas</span>
+</li>
+<li class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">CRM con Pipeline ilimitado</span>
+</li>
+<li class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Soporte prioritario 24/7</span>
+</li>
+<li class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">100GB de almacenamiento</span>
+</li>
+</ul>
+<button class="w-full brand-gradient text-white py-4 rounded-xl font-title-lg shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                    Empezar Ahora
+                </button>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-xl mb-xl">
+<div class="max-w-5xl mx-auto px-6 bg-primary-container rounded-[2rem] p-xl text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container opacity-20 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="relative z-10">
+<h2 class="font-display-xl text-white mb-md">¿Listo para optimizar tu flujo de trabajo?</h2>
+<p class="text-on-primary-container font-body-lg mb-lg max-w-2xl mx-auto">Únete a miles de empresas que ya están escalando sin complicaciones.</p>
+<button class="bg-white text-primary-container px-10 py-5 rounded-full font-display-xl text-title-lg hover:bg-surface-container transition-all active:scale-95 shadow-xl">
+                        Empezar Gratis hoy
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 bg-slate-50">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 max-w-7xl mx-auto gap-6">
+<div class="flex flex-col gap-sm items-center md:items-start">
+<div class="text-xl font-bold text-slate-900 font-headline-md">FlowTask</div>
+<p class="font-inter text-sm text-slate-500 text-center md:text-left">© 2024 FlowTask Inc. All rights reserved.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-inter text-sm text-slate-500 hover:text-blue-600 hover:underline transition-all cursor-pointer" href="index.html">Home</a>
+<a class="font-inter text-sm text-slate-500 hover:text-blue-600 hover:underline transition-all cursor-pointer" href="product.html">Product</a>
+<a class="font-inter text-sm text-slate-500 hover:text-blue-600 hover:underline transition-all cursor-pointer" href="pricing.html">Pricing</a>
+<a class="font-inter text-sm text-slate-500 hover:text-blue-600 hover:underline transition-all cursor-pointer" href="#">About</a>
+<a class="font-inter text-sm text-slate-500 hover:text-blue-600 hover:underline transition-all cursor-pointer" href="#">Privacy</a>
+</nav>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-slate-400 hover:text-blue-600 transition-colors cursor-pointer" data-icon="public">public</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-blue-600 transition-colors cursor-pointer" data-icon="alternate_email">alternate_email</span>
+</div>
+</div>
+</footer>
+</body></html>
